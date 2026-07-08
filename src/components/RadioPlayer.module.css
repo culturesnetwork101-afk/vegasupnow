@@ -399,7 +399,7 @@
     position: absolute;
     left: 8%;
     right: 8%;
-    bottom: calc(50% - 35px);
+    bottom: 30px;
     height: 1px;
     background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.18), transparent);
     pointer-events: none;
@@ -416,42 +416,98 @@
     box-shadow: 0 0 14px rgba(212, 175, 55, 0.3);
 }
 
-.visualizer {
+/* The canvas fills the well; bars rise from its bottom edge, which sits on the
+   VU baseline rule above. Dims when off air; the draw loop holds a calm
+   baseline while paused and under reduced motion. */
+.vizCanvas {
+    display: block;
+    width: 90%;
+    height: 100px;
+    opacity: 0.5;
+    transition: opacity 0.5s var(--transition-luxury), filter 0.5s var(--transition-luxury);
+}
+
+.visualizerLive .vizCanvas {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(229, 193, 88, 0.35)) drop-shadow(0 0 2px rgba(220, 38, 38, 0.3));
+}
+
+/* SEEK BAR — draggable transport line with current / total time either side. */
+.progressRow {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 4px;
-    height: 70px;
+    gap: 0.85rem;
     width: 100%;
-    transition: opacity 0.5s var(--transition-luxury);
+    max-width: 420px;
+    margin: 1.75rem auto 0;
 }
 
-.bar {
-    width: 6px;
-    border-radius: 3px;
-    background: linear-gradient(180deg, var(--color-vegas-gold) 0%, #C8341F 100%);
-    transform-origin: bottom;
-    opacity: 0.6;
-    transition: filter 0.5s var(--transition-luxury), opacity 0.5s var(--transition-luxury);
+.timeLabel {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    color: rgba(229, 231, 235, 0.55);
+    flex-shrink: 0;
+    min-width: 3.4ch;
+    text-align: center;
 }
 
-.barLive {
-    opacity: 0.95;
-    animation-name: vizBar;
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-    filter: drop-shadow(0 0 6px rgba(229, 193, 88, 0.45)) drop-shadow(0 0 2px rgba(220, 38, 38, 0.4));
+/* Fat, touch-friendly hit target wrapped around a thin visual line. */
+.progressBar {
+    flex: 1;
+    padding: 0.65rem 0;
+    cursor: pointer;
+    touch-action: none;
 }
 
-@keyframes vizBar {
-    0% {
-        transform: scaleY(0.3);
-    }
+.progressDisabled {
+    cursor: default;
+    opacity: 0.5;
+}
 
-    100% {
-        transform: scaleY(1);
-    }
+.progressTrack {
+    position: relative;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.progressFill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--color-vegas-gold), #E5C158);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+.progressThumb {
+    position: absolute;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-vegas-gold);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.2s var(--transition-luxury);
+    pointer-events: none;
+}
+
+.progressBar:hover .progressThumb,
+.progressBar:focus-visible .progressThumb,
+.progressSeeking .progressThumb {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.progressBar:focus-visible {
+    outline: none;
+}
+
+.progressBar:focus-visible .progressTrack {
+    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.35);
 }
 
 /* PLAYLIST PANEL */
@@ -682,7 +738,6 @@
     .nowDotLive,
     .nowTitlePlaying,
     .playBtnLive,
-    .barLive,
     .consolePanelLive,
     .onAirLampLive .onAirTally {
         animation: none !important;
