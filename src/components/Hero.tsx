@@ -1,7 +1,8 @@
 'use client';
 import { motion, useScroll, useTransform, useReducedMotion, AnimatePresence } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
-import { Calendar, Play, X, Radio } from 'lucide-react';
+import Link from 'next/link';
+import { Calendar, X, Radio, ShoppingBag } from 'lucide-react';
 import styles from './Hero.module.css';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 
@@ -170,18 +171,25 @@ export default function Hero() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 1, delay: 0.9, ease: EASE }}
                 >
-                    <button
-                        type="button"
-                        className={`${styles.listenBtn} ${isLive ? styles.listenBtnLive : ''}`}
-                        onClick={() => setIsVideoActive(true)}
-                    >
-                        <span className={styles.listenDisc}>
-                            {isLive ? <span className={styles.liveIndicator} /> : <Play size={18} fill="currentColor" />}
-                        </span>
-                        <span className={styles.listenText}>
-                            {isLive ? 'Watch live now' : 'Step into the lounge'}
-                        </span>
-                    </button>
+                    {isLive ? (
+                        <button
+                            type="button"
+                            className={`${styles.listenBtn} ${styles.listenBtnLive}`}
+                            onClick={() => setIsVideoActive(true)}
+                        >
+                            <span className={styles.listenDisc}>
+                                <span className={styles.liveIndicator} />
+                            </span>
+                            <span className={styles.listenText}>Watch live now</span>
+                        </button>
+                    ) : (
+                        <Link href="/store" className={styles.listenBtn}>
+                            <span className={styles.listenDisc}>
+                                <ShoppingBag size={18} />
+                            </span>
+                            <span className={styles.listenText}>Cultures Network Connections Lounge</span>
+                        </Link>
+                    )}
 
                     <div className={styles.scheduleChip}>
                         <Calendar size={14} />
