@@ -5,12 +5,12 @@ import StoreHeader from "@/components/store/store-header";
 import CartDrawer from "@/components/store/cart-drawer";
 
 export const metadata: Metadata = {
-  title: "Cultures Network Connections Lounge | Vegas Up Now",
+  title: "Cultures Network Connections Store | Vegas Up Now",
   description:
-    "Official Vegas Up Now merch — the Cultures Network Connections Lounge. Printed to order and shipped worldwide.",
+    "Official Vegas Up Now merch — the Cultures Network Connections Store. Printed to order and shipped worldwide.",
   alternates: { canonical: "/store" },
   openGraph: {
-    title: "Cultures Network Connections Lounge",
+    title: "Cultures Network Connections Store",
     description: "Official Vegas Up Now merch. Wear the frequency.",
     url: "/store",
   },

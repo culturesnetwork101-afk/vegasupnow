@@ -33,7 +33,7 @@ export default async function StorePage() {
             <span className="slate-dot" />
             Cultures Network Connections
           </span>
-          <h1 className={`neon-title neon-breathe-gold ${styles.heroTitle}`}>The Lounge</h1>
+          <h1 className={`neon-title neon-breathe-gold ${styles.heroTitle}`}>The Store</h1>
           <div className={`divider ${styles.heroDivider}`} />
           <p className={styles.heroLead}>
             Official Vegas Up Now merch, printed to order. Wear the frequency.
@@ -47,7 +47,7 @@ export default async function StorePage() {
             </span>
             <h2 className={styles.comingTitle}>The first drop is on the way</h2>
             <p className={styles.comingText}>
-              The lounge is being stocked right now. Check back soon, the merch is coming.
+              The store is being stocked right now. Check back soon, the merch is coming.
             </p>
           </div>
         ) : (

@@ -52,7 +52,7 @@ export default function ProductView({ product }: { product: Product }) {
     return (
       <div className={styles.backRow}>
         <Link href="/store" className={styles.backLink}>
-          <ArrowLeft size={15} /> <span>Back to the lounge</span>
+          <ArrowLeft size={15} /> <span>Back to the store</span>
         </Link>
         <p className={styles.detailNote}>This piece has no options available right now.</p>
       </div>
@@ -81,7 +81,7 @@ export default function ProductView({ product }: { product: Product }) {
     <>
       <div className={styles.backRow}>
         <Link href="/store" className={styles.backLink}>
-          <ArrowLeft size={15} /> <span>Back to the lounge</span>
+          <ArrowLeft size={15} /> <span>Back to the store</span>
         </Link>
       </div>
 
@@ -96,7 +96,7 @@ export default function ProductView({ product }: { product: Product }) {
         <div className={styles.productDetails}>
           <span className={`slate-eyebrow ${styles.productEyebrow}`}>
             <span className="slate-dot" />
-            Lounge exclusive
+            Official merch
           </span>
           <h1 className={styles.productName}>{product.name}</h1>
           <div className={styles.productPrice}>{money(selected.price, selected.currency)}</div>

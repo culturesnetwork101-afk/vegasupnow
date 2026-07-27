@@ -22,7 +22,7 @@ export default function StoreHeader() {
           />
           <span className={styles.brandText}>
             <span className={styles.brandTop}>Cultures Network Connections</span>
-            <span className={styles.brandBottom}>Lounge</span>
+            <span className={styles.brandBottom}>Store</span>
           </span>
         </Link>
 

@@ -33,7 +33,7 @@ interface Line {
 export async function POST(req: NextRequest) {
   if (!isStoreConfigured() || !isPaymentsConfigured()) {
     return NextResponse.json(
-      { error: "The lounge store isn't open yet." },
+      { error: "The store isn't open yet." },
       { status: 503 },
     );
   }
