@@ -28,7 +28,7 @@ export default function SuccessPage() {
             anything.
           </p>
           <Link href="/store" className="btn btn-ghost">
-            Back to the lounge
+            Back to the store
           </Link>
         </div>
       </div>

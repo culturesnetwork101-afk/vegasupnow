@@ -187,7 +187,7 @@ export default function Hero() {
                             <span className={styles.listenDisc}>
                                 <ShoppingBag size={18} />
                             </span>
-                            <span className={styles.listenText}>Cultures Network Connections Lounge</span>
+                            <span className={styles.listenText}>Cultures Network Connections Store</span>
                         </Link>
                     )}
 
@@ -236,7 +236,7 @@ export default function Hero() {
                             transition={{ delay: 0.5 }}
                         >
                             <X size={24} />
-                            <span>Exit lounge</span>
+                            <span>Exit</span>
                         </motion.button>
 
                         <motion.div
